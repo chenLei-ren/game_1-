@@ -86,8 +86,8 @@
       this.diff = diff;
       this.initEmpty();
       this.state = 'playing';
-      this.duration = diff.duration;
-      this.timeLeft = diff.duration;
+      this.duration = config.duration > 0 ? config.duration : diff.duration;
+      this.timeLeft = this.duration;
       this.orderTimer = 2.0;
 
       this.tiles = level.map.map((row, y) =>
@@ -684,7 +684,8 @@
       this.state = 'ended';
       this.audio.stopBgm();
       this.audio.play('end');
-      const th = this.diff.star;
+      const scale = this.duration / this.diff.duration;
+      const th = this.diff.star.map(v => Math.round(v * scale));
       const stars = this.score >= th[2] ? 3 : (this.score >= th[1] ? 2 : (this.score >= th[0] ? 1 : 0));
       if (this.hooks.onEnd) {
         this.hooks.onEnd({

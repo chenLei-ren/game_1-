@@ -65,9 +65,23 @@
             <div class="menu-section">
               <h3>⏱ 营业强度</h3>
               <div class="choice-row" id="diffChoices">
-                <button class="choice" data-diff="easy"><b>轻松营业</b><span>180 秒 · 做完一单再出一单</span></button>
-                <button class="choice active" data-diff="normal"><b>标准忙碌</b><span>150 秒 · 经典节奏</span></button>
-                <button class="choice" data-diff="hard"><b>地狱后厨</b><span>120 秒 · 火警频发</span></button>
+                <button class="choice" data-diff="easy"><b>轻松营业</b><span>做完一单再出一单</span></button>
+                <button class="choice active" data-diff="normal"><b>标准忙碌</b><span>经典节奏</span></button>
+                <button class="choice" data-diff="hard"><b>地狱后厨</b><span>火警频发</span></button>
+              </div>
+            </div>
+
+            <div class="menu-section">
+              <h3>🕒 营业时长（可自定义）</h3>
+              <div class="duration-row">
+                <input type="range" id="durationRange" min="30" max="300" step="15" value="150">
+                <div class="duration-value" id="durationValue">02:30</div>
+              </div>
+              <div class="choice-row duration-presets" id="durationPresets">
+                <button class="choice" data-duration="60"><b>1 分钟</b><span>快节奏</span></button>
+                <button class="choice" data-duration="120"><b>2 分钟</b><span>较短</span></button>
+                <button class="choice" data-duration="180"><b>3 分钟</b><span>悠闲</span></button>
+                <button class="choice" data-duration="240"><b>4 分钟</b><span>长班</span></button>
               </div>
             </div>
 

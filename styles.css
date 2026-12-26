@@ -246,6 +246,14 @@ kbd {
   border-bottom-width: 2px; border-radius: 4px; padding: 0 4px;
   font-family: inherit; font-size: 10px; font-weight: 800; color: #6b4c30;
 }
+.duration-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+#durationRange { flex: 1; accent-color: var(--accent); cursor: pointer; height: 6px; }
+.duration-value {
+  min-width: 92px; text-align: center; font-weight: 900; font-size: 16px;
+  font-variant-numeric: tabular-nums; color: #b45309;
+  background: #fff7e6; border: 1px solid #fcd34d; border-radius: 8px; padding: 4px 8px;
+}
+.duration-presets { margin-bottom: 2px; }
 .pad-status {
   background: #f1f5f9; border: 1px solid #d8e2ec; border-radius: 9px;
   padding: 7px 12px; margin-bottom: 12px; font-size: 11px; font-weight: 700; color: #475569;

@@ -19,10 +19,12 @@
     helpOverlay: $('helpOverlay'), helpBody: $('helpBody'), helpBtn: $('helpBtn'),
     menuControls: $('menuControls'), playerLegend: $('playerLegend'),
     padStatus: $('padStatus'), levelChoices: $('levelChoices'),
+    durationRange: $('durationRange'), durationValue: $('durationValue'), durationPresets: $('durationPresets'),
     endStars: $('endStars'), endScore: $('endScore'), endStats: $('endStats')
   };
 
-  const selection = { players: 1, difficulty: 'normal', level: 0 };
+  const selection = { players: 1, difficulty: 'normal', level: 0, duration: D.DIFFICULTIES.normal.duration };
+  let durationCustom = false;
 
   let toastTimer = null;
   let orderSig = '';
@@ -67,6 +69,7 @@
 
     buildLegend();
     buildHelp();
+    updateDurationUI();
     updatePadUI(getConnectedPads().slice(0, 3));
   }
 
@@ -94,6 +97,19 @@
         <b>${p.name}</b><span>${p.keyHint}</span>${i < padState.assignedCount ? '<span title="已接入手柄">🎮</span>' : ''}</div>`).join('');
   }
 
+  function updateDurationUI() {
+    el.durationRange.value = selection.duration;
+    el.durationValue.textContent = fmtTime(selection.duration) + ' · ' + selection.duration + '秒';
+    el.durationPresets.querySelectorAll('.choice').forEach(b =>
+      b.classList.toggle('active', Number(b.getAttribute('data-duration')) === selection.duration));
+  }
+
+  function setDuration(sec, custom) {
+    selection.duration = clamp(Number(sec), 30, 300);
+    if (custom) durationCustom = true;
+    updateDurationUI();
+  }
+
   function bindGroup(containerId, key, attr) {
     const container = $(containerId);
     container.addEventListener('click', e => {
@@ -104,12 +120,18 @@
       container.querySelectorAll('.choice').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       if (attr === 'data-players') buildLegend();
+      if (attr === 'data-diff' && !durationCustom) setDuration(D.DIFFICULTIES[selection.difficulty].duration, false);
     });
   }
 
   bindGroup('playerChoices', 'players', 'data-players');
   bindGroup('diffChoices', 'difficulty', 'data-diff');
   bindGroup('levelChoices', 'level', 'data-level');
+  el.durationRange.addEventListener('input', e => setDuration(e.target.value, true));
+  el.durationPresets.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-duration]');
+    if (btn) setDuration(btn.getAttribute('data-duration'), true);
+  });
 
   function startGame() {
     el.menuOverlay.classList.add('hidden');
@@ -123,7 +145,8 @@
     game.start({
       players: selection.players,
       difficulty: selection.difficulty,
-      level: selection.level
+      level: selection.level,
+      duration: selection.duration
     });
     el.hudStage.textContent = `${game.level.name} · ${game.diff.name} · ${selection.players} 人`;
     el.rushBadge.classList.add('hidden');
