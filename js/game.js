@@ -129,9 +129,9 @@
         });
       }
 
-      // 开局先来两张订单，立刻进入节奏
+      // 轻松模式一次只挂一张单；其他模式开局先来两张
       this.spawnOrder();
-      this.spawnOrder();
+      if (!this.diff.sequentialOrders) this.spawnOrder();
       this.audio.play('start');
       this.audio.startBgm();
       this.notify('营业开始！按对应按键拿取食材、切配、烹饪、装盘出餐', 'info');
@@ -227,8 +227,8 @@
       if (this.serveFlash > 0) this.serveFlash -= dt;
       if (this.screenShake > 0) this.screenShake -= dt;
 
-      // 高峰时段
-      if (!this.rushActive && this.elapsed >= this.duration * 0.5) {
+      // 高峰时段（轻松模式按单推进，不触发加速）
+      if (!this.rushActive && !this.diff.sequentialOrders && this.elapsed >= this.duration * 0.5) {
         this.rushActive = true;
         this.audio.play('rush');
         this.notify('🔥 用餐高峰！订单来得更快了，加油！', 'warn');
@@ -537,6 +537,7 @@
       this.score += gain;
       this.served++;
       this.orders = this.orders.filter(o => o.uid !== order.uid);
+      if (this.diff.sequentialOrders) this.spawnOrder();
       p.held = null;
       if (this.racks[0]) this.racks[0].dirtyCount = Math.min(MAX_PLATES, this.racks[0].dirtyCount + 1);
       tile.glow = 0.6;
@@ -613,6 +614,23 @@
     }
 
     updateOrders(dt) {
+      if (this.diff.sequentialOrders) {
+        // 轻松模式：不自动定时出单，始终维持最多一张待完成订单
+        for (let i = this.orders.length - 1; i >= 0; i--) {
+          const o = this.orders[i];
+          o.timeLeft -= dt;
+          if (o.timeLeft <= 0) {
+            this.orders.splice(i, 1);
+            this.missed++;
+            this.combo = 0;
+            this.score = Math.max(0, this.score - 15);
+            this.audio.play('orderFail');
+            this.notify(`订单「${o.recipe.name}」超时！-15 分，连击中断`, 'warn');
+            this.spawnOrder();
+          }
+        }
+        return;
+      }
       this.orderTimer -= dt;
       if (this.orderTimer <= 0) {
         this.spawnOrder();

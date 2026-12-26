@@ -67,7 +67,7 @@
 
   // 难度参数
   const DIFFICULTIES = {
-    easy:   { name: '轻松营业', desc: '时间充裕，订单缓和', duration: 180, orderGap: 16, orderTime: 1.30, maxOrders: 4, fireRate: 0.55, star: [350, 750, 1200] },
+    easy:   { name: '轻松营业', desc: '做完一单再出一单，节奏舒缓', duration: 180, orderGap: 16, orderTime: 1.30, maxOrders: 1, sequentialOrders: true, fireRate: 0.55, star: [350, 750, 1200] },
     normal: { name: '标准忙碌', desc: '经典胡闹节奏',       duration: 150, orderGap: 13, orderTime: 1.00, maxOrders: 4, fireRate: 1.00, star: [450, 900, 1400] },
     hard:   { name: '地狱后厨', desc: '手忙脚乱，火警频发', duration: 120, orderGap: 10, orderTime: 0.82, maxOrders: 5, fireRate: 1.55, star: [500, 1000, 1550] }
   };
