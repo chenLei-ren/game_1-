@@ -179,7 +179,7 @@
       const fresh = pool.filter(r => !activeIds.has(r.id));
       const list = fresh.length ? fresh : pool;
       const recipe = list[Math.floor(Math.random() * list.length)];
-      const total = recipe.time * this.diff.orderTime;
+      const total = recipe.time * this.diff.orderTime + D.ORDER_PATIENCE_BONUS;
       this.orders.push({
         uid: this.orderSerial++,
         recipe,

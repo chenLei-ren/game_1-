@@ -62,6 +62,9 @@
     { id: 'deluxe',       name: '豪华双层堡', emoji: '🍔', items: ['bun', 'beef_k', 'beef_k', 'cheese_c', 'tomato_c'], points: 160, time: 72, tier: 3 }
   ];
 
+  // 每张订单在难度系数计算后统一增加的耐心时间（秒）
+  const ORDER_PATIENCE_BONUS = 20;
+
   // 难度参数
   const DIFFICULTIES = {
     easy:   { name: '轻松营业', desc: '时间充裕，订单缓和', duration: 180, orderGap: 16, orderTime: 1.30, maxOrders: 4, fireRate: 0.55, star: [350, 750, 1200] },
@@ -154,6 +157,6 @@
 
   global.KData = {
     TILE, COLS, ROWS, ITEMS, CHOP, COOK, CRATE_ITEMS,
-    RECIPES, DIFFICULTIES, LEVELS, PLAYERS
+    RECIPES, DIFFICULTIES, LEVELS, PLAYERS, ORDER_PATIENCE_BONUS
   };
 })(window);
